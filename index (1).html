@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Happy Birthday Vaibu</title>
+<meta name="claude:search" content="A musical math graph. Tap to hear the Happy Birthday tune drawn as a glowing polar curve, then watch a Fourier series write a name. Dark background with equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#f4efea}
+body{margin:0;background:#f4efea;color:#3a2a2a;font:300 16px Jost,system-ui,sans-serif}main{max-width:560px;margin:auto;padding:14px}
+small{display:block;font:500 11px Jost,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+header{background:#68202a;color:#f7efe9;padding:36px 26px 40px;border-radius:12px 180px 12px 12px}
+h1{font-weight:300;font-size:40px;line-height:1.08;text-transform:uppercase;margin:14px 0}h1 i{display:block}
+.card{background:#fbf8f5;border-radius:14px;padding:16px;margin-top:14px;text-align:center}
+canvas{display:block;width:100%;aspect-ratio:1}
+button{font:500 12px Jost,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:14px 22px;margin:6px 4px;border-radius:40px;border:1px solid #68202a;cursor:pointer}
+#a{background:#68202a;color:#fff}#b{background:none;color:#68202a}p{margin:8px 0;min-height:48px;font-size:14px}
+footer{text-align:center;padding:26px 0;color:#68202a}</style>
+<body><main><header><small>A musical greeting</small><h1 id="h">Happy Birthday <i>Vaibu</i></h1>A song drawn with mathematics, made just for you.</header>
+<section class="card"><canvas id="c" width="1000" height="1000"></canvas><p id="e">Tap the button to begin.</p><button id="a">Play song ↗</button><button id="b">Song graph ↗</button></section>
+<footer><small>Made with love &amp; math</small></footer></main>
+<script>
+const g=c.getContext('2d'),N=[7,7,9,7,12,11,7,7,9,7,14,12,7,7,19,16,12,11,9,17,17,16,12,14,12],
+D=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,2,.75,.25,1,1,1,2],B=.5,T=D.reduce((a,b)=>a+b)*B;
+let mid='',ac,raf,osc=[];
+let tm;
+function say(name){const y=window.speechSynthesis;if(!y)return;y.speak(new SpeechSynthesisUtterance(' '));tm=setTimeout(()=>{const u=new SpeechSynthesisUtterance(name);u.lang='hi-IN';u.rate=.8;u.pitch=1.3;y.speak(u)},7600)}
+function stop(){clearTimeout(tm);window.speechSynthesis&&speechSynthesis.cancel();cancelAnimationFrame(raf);osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];g.clearRect(0,0,1000,1000)}
+function line(p,col){g.strokeStyle=col;g.lineWidth=5;g.shadowColor=col;g.shadowBlur=4;g.beginPath();p.forEach((q,i)=>q[2]||!i?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1]));g.stroke()}
+function dot(q,col){g.fillStyle=col;g.beginPath();g.arc(q[0],q[1],11,0,7);g.fill()}
+function grid(){g.shadowBlur=0;g.strokeStyle='#e6dcd5';g.lineWidth=2;for(let r=80;r<500;r+=80){g.beginPath();g.arc(500,500,r,0,7);g.stroke()}}
+function play(){ac=ac||new AudioContext();ac.resume();const t0=ac.currentTime+.1;let s=0;const S=[];
+N.forEach((n,i)=>{const d=D[i]*B,o=ac.createOscillator(),v=ac.createGain(),w=t0+s;S.push(s);o.type='triangle';o.frequency.value=261.63*2**(n/12);v.gain.setValueAtTime(0,w);v.gain.linearRampToValueAtTime(.3,w+.02);v.gain.exponentialRampToValueAtTime(.001,w+d);o.connect(v).connect(ac.destination);o.start(w);o.stop(w+d);osc.push(o);s+=d});
+return[t0,S]}
+a.onclick=()=>{stop();say('\u0935\u0948\u092d\u0942');e.innerHTML='<i>r</i> = 300 + 6n<sub>k</sub> + 6(n<sub>k−1</sub> − n<sub>k</sub>)e<sup>−20τ</sup> + 4 sin 40πt<br>θ = 2πt / T';const[t0,S]=play();
+(function f(){const now=Math.max(0,Math.min(T,ac.currentTime-t0));g.clearRect(0,0,1000,1000);grid();
+[[0,'#68202a'],[55,'#b4626a'],[110,'#c9a88f']].forEach(([off,col])=>{const p=[];let k=0;for(let t=0;t<=now;t+=.01){while(k<24&&t>=S[k+1])k++;const n=N[k],m=N[k?k-1:0],r=300-off+6*n+6*(m-n)*Math.exp(-20*(t-S[k]))+4*Math.sin(40*Math.PI*t),q=2*Math.PI*t/T;p.push([500+r*Math.cos(q),500-r*Math.sin(q)])}if(p.length){line(p,col);dot(p.at(-1),col)}});
+if(now<T)raf=requestAnimationFrame(f)})()};
+b.onclick=()=>{stop();say('\u0935\u0948\u092d\u0942');e.innerHTML='y(t) = n<sub>k</sub><br>x = time, y = note';const[t0,S]=play(),X=t=>60+880*t/T,Y=n=>880-40*(n-6);
+(function f(){const now=Math.max(0,Math.min(T,ac.currentTime-t0));g.clearRect(0,0,1000,1000);g.shadowBlur=0;g.strokeStyle='#e6dcd5';g.lineWidth=2;g.fillStyle='#8a7570';g.font='28px sans-serif';g.textAlign='left';for(let n=7;n<=19;n+=2){g.beginPath();g.moveTo(60,Y(n));g.lineTo(940,Y(n));g.stroke();g.fillText(n,15,Y(n)+9)}g.fillText('time →',450,960);const p=[];let k=0;for(let t=0;t<=now;t+=.01){while(k<24&&t>=S[k+1])k++;p.push([X(t),Y(N[k])])}if(p.length){line(p,'#68202a');dot(p.at(-1),'#3a2a2a')}if(now<T)raf=requestAnimationFrame(f)})()};
+grid();
+</script>
